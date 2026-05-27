@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Nueva Cita | MediControl
+{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-7">
+        <div class="text-center mb-4">
+            <div class="bg-primary text-white rounded-circle d-inline-flex justify-content-center align-items-center shadow"
+                style="width:80px; height:80px;">
+                <i class="bi bi-calendar-plus-fill fs-1"></i>
+            </div>
+            <h2 class="fw-bold mt-3">
+                Registrar Cita Médica
+            </h2>
+
+        </div>
+        <div class="card border-0 shadow-lg">
+            <div class="card-body p-5">
+                <form action="{{ url_for('bp_cita.create') }}" method="POST">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-calendar-event-fill text-primary"></i>
+                                Fecha
+                            </label>
+                            <input type="date" name="fecha" class="form-control form-control-lg" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-clock-fill text-info"></i>
+                                Hora
+                            </label>
+                            <input type="time" name="hora" class="form-control form-control-lg" required>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-person-fill text-primary"></i>
+                                Paciente
+                            </label>
+                            <select name="paciente" class="form-select form-select-lg" required>
+                                <option value="">
+                                    Seleccione un paciente
+                                </option>
+                                {% for item in pacientes %}
+                                <option value="{{ item.id }}">
+                                    {{ item.nombre }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-semibold">
+                                <i class="bi bi-person-badge-fill text-success"></i>
+                                Médico
+                            </label>
+                            <select name="medico" class="form-select form-select-lg" required>
+                                <option value="">
+                                    Seleccione un médico
+                                </option>
+                                {% for item in medicos %}
+                                <option value="{{ item.id }}">
+                                    {{ item.nombre }} - {{ item.especialidad }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 mt-3">
+                        <button type="submit" class="btn btn-primary btn-lg w-100">
+                            <i class="bi bi-save-fill"></i>
+                            Guardar Cita
+                        </button>
+                        <a href="{{ url_for('bp_cita.index') }}" class="btn btn-secondary btn-lg w-100">
+                            <i class="bi bi-arrow-left-circle-fill"></i>
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

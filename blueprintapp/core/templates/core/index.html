@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Inicio | MediControl
+{% endblock %}
+{% block content %}
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-lg h-100">
+            <div class="card-body text-center p-5">
+                <div class="mb-4">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex justify-content-center align-items-center shadow"
+                        style="width:90px; height:90px;">
+                        <i class="bi bi-people-fill fs-1"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold">Pacientes</h3>
+                <p class="text-muted mt-3">
+                    Gestione la información de los pacientes registrados
+                    dentro del sistema médico.
+                </p>
+                <a href="{{ url_for('bp_paciente.index') }}" class="btn btn-primary mt-3">Ver Pacientes</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-lg h-100">
+            <div class="card-body text-center p-5">
+                <div class="mb-4">
+                    <div class="bg-success text-white rounded-circle d-inline-flex justify-content-center align-items-center shadow"
+                        style="width:90px; height:90px;">
+                        <i class="bi bi-person-badge-fill fs-1"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold">Médicos</h3>
+                <p class="text-muted mt-3">
+                    Administre médicos y especialidades médicas
+                    registradas en el sistema.
+                </p>
+                <a href="{{ url_for('bp_medico.index') }}" class="btn btn-success mt-3">Ver Médicos</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-lg h-100">
+            <div class="card-body text-center p-5">
+                <div class="mb-4">
+                    <div class="bg-warning text-dark rounded-circle d-inline-flex justify-content-center align-items-center shadow"
+                        style="width:90px; height:90px;">
+                        <i class="bi bi-calendar-check-fill fs-1"></i>
+                    </div>
+                </div>
+                <h3 class="fw-bold">Citas Médicas</h3>
+                <p class="text-muted mt-3">
+                    Organice y controle las citas médicas
+                    entre pacientes y médicos.
+                </p>
+                <a href="{{ url_for('bp_cita.index') }}" class="btn btn-warning mt-3">
+                    Ver Citas
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="text-center mt-5 text-muted">
+    <hr>
+    <p>Univ. Ever Clemente Calaturo - Segundo Parcial</p>
+
+</div>
+
+{% endblock %}
